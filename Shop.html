@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="Bejeweled.png">
+  <title>Store</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f9f9f9;
+    }
+
+    .search-bar {
+      display: flex;
+      align-items: center;
+      padding: 10px;
+      background: #fff;
+      border-bottom: 1px solid #ddd;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .search-bar input {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 16px;
+    }
+
+    .banner {
+      width: 100%;
+      height: 150px;
+      background: #e0e0e0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 10px;
+      overflow: hidden;
+      border-radius: 6px;
+    }
+
+    .banner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+      gap: 8px;
+      padding: 10px;
+    }
+
+    .grid div,
+    .box {
+      background: #e0e0e0;
+      height: 80px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .grid div img,
+    .box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .row {
+      display: flex;
+      gap: 10px;
+      padding: 10px;
+    }
+
+    .row .box {
+      flex: 1;
+      height: 120px;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background: #fff;
+      border-top: 1px solid #ddd;
+      display: flex;
+      justify-content: space-around;
+      padding: 10px 0;
+    }
+
+    .bottom-nav div {
+      text-align: center;
+      flex: 1;
+      cursor: pointer;
+      color: #666;
+      font-size: 14px;
+    }
+
+    .bottom-nav .active {
+      color: #f64a8a;
+      font-weight: bold;
+    }
+
+    .search-bar input:focus,
+    .search-bar input:hover {
+      outline: none;
+      border-color: pink;
+      box-shadow: 0 0 4px pink;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="search-bar">
+    <input type="text" placeholder="Search Product">
+  </div>
+
+  <div class="banner">
+    <img src="Shop1.jpeg" alt="Banner" id="bannerImg">
+  </div>
+
+  <div class="grid">
+    <div><img src="Shop2.jpeg" alt=""></div>
+    <div><img src="Shop3.jpeg" alt=""></div>
+    <div><img src="Shop4.jpeg" alt=""></div>
+    <div><img src="Shop5.jpeg" alt=""></div>
+    <div><img src="Shop6.jpeg" alt=""></div>
+    <div><img src="Shop7.jpeg" alt=""></div>
+    <div><img src="Shop8.jpeg" alt=""></div>
+    <div><img src="Shop9.jpeg" alt=""></div>
+  </div>
+
+  <div class="row">
+    <div class="box"><img src="Shop10.jpeg" alt=""></div>
+    <div class="box"><img src="Shop11.jpeg" alt=""></div>
+  </div>
+
+  <div class="row">
+    <div class="box"><img src="Shop12.jpeg" alt=""></div>
+    <div class="box"><img src="Shop13.jpeg" alt=""></div>
+  </div>
+
+  <div class="bottom-nav">
+    <div class="active" onclick="navigate(event, 'home')">🏠<br>Home</div>
+    <div onclick="navigate(event, 'categories')">📂<br>Categories</div>
+    <div onclick="navigate(event, 'cart')">🛒<br>Cart</div>
+    <div onclick="navigate(event, 'account')">👤<br>Account</div>
+  </div>
+
+  <script>
+    function navigate(event, section) {
+      alert("Navigating to " + section);
+      document.querySelectorAll('.bottom-nav div').forEach(el => el.classList.remove('active'));
+      event.currentTarget.classList.add('active');
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Bejeweled</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="icon" href="Bejeweled.png">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: #fff;
+      color: #f64a8a;
+      min-height: 100vh;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      perspective: 1000px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      padding: 20px;
+      text-align: center;
+      position: relative;
+      z-index: 10;
+      transition: transform 0.2s ease;
+    }
+
+    /* Title animations */
+    .title-container {
+      margin-bottom: 30px;
+    }
+
+    .scrolling-title {
+      font-size: 3.5rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 5px;
+      line-height: 1.2;
+      opacity: 0;
+      transform: translateY(100px);
+      animation: titleScroll 1.8s cubic-bezier(0.165, 0.84, 0.44, 1) forwards;
+    }
+
+    @keyframes titleScroll {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .word {
+      display: inline-block;
+      overflow: hidden;
+      margin: 0 15px;
+    }
+
+    .word span {
+      display: inline-block;
+      transform: translateY(100%);
+      animation: wordReveal 0.8s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+    }
+
+    .word:nth-child(1) span { animation-delay: 0.5s; }
+    .word:nth-child(2) span { animation-delay: 0.8s; }
+
+    @keyframes wordReveal {
+      to { transform: translateY(0); }
+    }
+
+    /* Subtitle */
+    .subtitle {
+      font-size: 1.5rem;
+      font-weight: 300;
+      letter-spacing: 3px;
+      margin: 20px 0 40px;
+      opacity: 0;
+      color: black;
+      animation: fadeIn 1s ease 1.8s forwards;
+    }
+
+    @keyframes fadeIn {
+      to { opacity: 1; }
+    }
+
+    /* Button group */
+    .button-group {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-top: 20px;
+      flex-wrap: nowrap;
+    }
+
+    .cta-button {
+      flex: 1;
+      padding: 14px 20px;
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      cursor: pointer;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+      opacity: 0;
+      animation: fadeIn 1s ease 2.2s forwards;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-width: 120px;
+    }
+
+    .cta-primary {
+      background: #f64a8a;
+      border: 2px solid white;
+      color: #fff;
+    }
+    .cta-primary:hover {
+      background: pink;
+      border-color: white;
+      transform: translateY(-4px);
+    }
+
+    .cta-secondary {
+      background: transparent;
+      border: 2px solid #f64a8a;
+      color: black;
+    }
+    .cta-secondary:hover {
+      background: pink;
+      color: #fff;
+      transform: translateY(-4px);
+    }
+
+    .cta-button:focus {
+      outline: 3px solid pink;
+      outline-offset: 3px;
+    }
+
+    .bokeh span {
+      position: absolute;
+      bottom: -50px;
+      border-radius: 50%;
+      background: rgba(246, 74, 138, 0.3);
+      animation: float linear forwards;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(100vh) scale(0); opacity: 0; }
+      10% { opacity: 0.2; }
+      90% { opacity: 0.2; }
+      100% { transform: translateY(-20vh) scale(1); opacity: 0; }
+    }
+
+    .credit {
+      position: absolute;
+      bottom: 20px;
+      right: 20px;
+      font-size: 0.9rem;
+      color: #333;
+      z-index: 20;
+    }
+
+    .credit a {
+      color: cyan;
+      text-decoration: none;
+      border-bottom: 1px dotted cyan;
+    }
+
+    .credit a:hover {
+      color: cyan;
+      border-bottom-color: cyan;
+    }
+
+    @media (max-width: 480px) {
+      .scrolling-title { font-size: 2rem; letter-spacing: 2px; }
+      .subtitle { font-size: 0.9rem; letter-spacing: 1px; }
+      .button-group { gap: 10px; }
+      .cta-button { font-size: 0.85rem; padding: 12px; }
+    }
+
+    .word img {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+    }
+  </style>
+</head>
+<body>
+  <div class="bokeh" id="bokeh-container"></div>
+
+  <div class="container">
+    <div class="title-container">
+      <h1 class="scrolling-title">
+        <div class="word"><span><img src="Bejeweled.png" alt="Bejeweled logo" /></span></div>
+        <div class="word"><span>Bejeweled</span></div>
+      </h1>
+    </div>
+
+    <p class="subtitle">THE WORLD'S MOST ICONIC BEAD STORE</p>
+
+    <div class="button-group">
+      <a href="home.html" class="cta-button cta-primary" aria-label="Continue to site">
+        <i class="fas fa-ticket-alt"></i> Continue
+      </a>
+      <a href="Sign-up.html" class="cta-button cta-secondary" aria-label="Sign Up or Login">
+        <i class="fas fa-user"></i> Sign Up | Login
+      </a>
+    </div>
+  </div>
+
+  <div class="credit">
+    Animation by <a href="https://timi-xx.github.io/StudioBeam./" target="_blank">StudioBeam.</a>
+  </div>
+
+  <script>
+    const bokehContainer = document.getElementById('bokeh-container');
+
+    function createBokeh() {
+      const bokeh = document.createElement('span');
+      const size = Math.random() * 30 + 10;
+      const left = Math.random() * 100;
+      const duration = Math.random() * 10 + 5;
+      const delay = Math.random() * 5;
+      const opacity = Math.random() * 0.3 + 0.1;
+
+      bokeh.style.width = `${size}px`;
+      bokeh.style.height = `${size}px`;
+      bokeh.style.left = `${left}vw`;
+      bokeh.style.animationDuration = `${duration}s`;
+      bokeh.style.animationDelay = `${delay}s`;
+      bokeh.style.opacity = opacity;
+
+      bokehContainer.appendChild(bokeh);
+
+      setTimeout(() => bokeh.remove(), (duration + delay) * 1000);
+    }
+
+    setInterval(createBokeh, 400);
+    for (let i = 0; i < 15; i++) createBokeh();
+
+    document.addEventListener('mousemove', (e) => {
+      const x = (window.innerWidth / 2 - e.clientX) / 50;
+      const y = (window.innerHeight / 2 - e.clientY) / 50;
+      document.querySelector('.container').style.transform = `translate(${x}px, ${y}px)`;
+    });
+  </script>
+</body>
+</html>

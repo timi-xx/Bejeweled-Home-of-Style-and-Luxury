@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="Bejeweled.png">
+  <title>About Us</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: #f64a8a;
+    }
+
+    .container {
+      display: flex;
+      max-width: 1000px;
+      padding: 40px;
+      gap: 40px;
+    }
+
+    .text-section {
+      flex: 1;
+    }
+
+    .text-section h2 {
+      font-size: 14px;
+      letter-spacing: 1px;
+      font-weight: 600;
+      margin-bottom: 10px;
+      color: #fff;
+    }
+
+    .text-section h1 {
+      font-size: 28px;
+      margin-bottom: 20px;
+      font-weight: bold;
+      color: #fff;
+    }
+
+    .text-section p {
+      line-height: 1.6;
+      font-size: 16px;
+      color: #fff;
+    }
+
+    .video-section {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .video-section video {
+      width: 100%;
+      border-radius: 6px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  
+  <div class="container">
+    <div class="text-section">
+      <h2>BEJEWELED</h2>
+      <h1>Everything Beaded</h1>
+      <p>
+        Everything we create is designed to tangibly improve your style.
+        <br><br>
+        Beaded Luxury Bags, Fashion Jewelry(Necklace,Bracelets,Earrings), Fashion Accessories… Oh, and Phone Cases. (Yes, phone cases!) — these are just some of the rest-centric construction details at the foundation of our brand. We maintain a painstaking attention to quality and exquisiteness because we believe you deserve to look good, in and out.
+        <br><br>
+        We bring beauty to your “style” — we are the uniform for those who share our belief that style is the most important part of luxury.
+      </p>
+    </div>
+
+    <div class="video-section">
+      <video autoplay muted controls loop>
+        <source src="Bejeweled.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+    </div>
+  </div>
+</body>
+</html>

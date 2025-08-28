@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" href="Bejeweled.png">
+  <title>Bejeweled</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #fff;
+      color: #333;
+      line-height: 1.5;
+    }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+
+    .top-bar {
+      background: #333;
+      color: #fff;
+      font-size: 12px;
+      padding: 6px 30px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+    .top-bar a { color: #fff; margin-left: 15px; }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 40px;
+      border-bottom: 1px solid #eee;
+      flex-wrap: wrap;
+      position: relative;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo img {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+    }
+
+    .logo span {
+      color: #f64a8a;
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    nav {
+      display: flex;
+    }
+    nav ul {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    nav ul li a {
+      font-size: 14px;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+    nav ul li a:hover { color: pink; }
+
+    .header-icons {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 16px;
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      width: 25px;
+      height: 20px;
+      cursor: pointer;
+    }
+    .hamburger span {
+      height: 3px;
+      width: 100%;
+      background: #333;
+      border-radius: 2px;
+    }
+
+    .mobile-nav {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      width: 100%;
+      background: #fff;
+      border-top: 1px solid #eee;
+      flex-direction: column;
+      padding: 20px;
+    }
+    .mobile-nav a {
+      padding: 12px 0;
+      border-bottom: 1px solid #eee;
+      font-size: 15px;
+    }
+
+    .hero {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 60px 40px;
+      flex-wrap: wrap;
+      background: #f7f7f7;
+    }
+    .hero-text {
+      flex: 1 1 400px;
+    }
+    .hero-text h4 {
+      font-size: 12px;
+      color: #999;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+    }
+    .hero-text h1 {
+      font-size: 46px;
+      margin-bottom: 20px;
+      font-weight: 700;
+    }
+    .hero-text .btn {
+      background: #f64a8a;
+      color: #fff;
+      padding: 14px 28px;
+      font-size: 14px;
+      border-radius: 3px;
+      display: inline-block;
+      transition: 0.3s;
+    }
+    .hero-text .btn:hover { background: pink; }
+    .hero-image {
+      flex: 1 1 100%;
+      text-align: center;
+    }
+    .hero-image img {
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    .categories {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      padding: 40px;
+      flex-wrap: wrap;
+    }
+    .category-card {
+      position: relative;
+      flex: 1 1 250px;
+      overflow: hidden;
+      border-radius: 6px;
+    }
+    .category-card img {
+      width: 100%;
+      display: block;
+      transition: 0.5s;
+    }
+    .category-card:hover img { transform: scale(1.1); }
+    .category-card span {
+      position: absolute;
+      bottom: 20px;
+      left: 20px;
+      background: #fff;
+      padding: 8px 18px;
+      font-size: 14px;
+      font-weight: 600;
+      border-radius: 3px;
+    }
+
+    .products {
+      padding: 60px 40px;
+      text-align: center;
+    }
+    .products h2 {
+      font-size: 28px;
+      margin-bottom: 40px;
+    }
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 20px;
+    }
+    .product-card {
+      border: 1px solid pink;
+      padding: 20px;
+      border-radius: 30px;
+      transition: 0.3s;
+    }
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    .product-card img {
+      width: 50%;
+      margin-bottom: 10px;
+      border-radius: 10px;
+    }
+    .product-card h4 {
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+    .product-card p {
+      color: #333;
+      font-weight: 600;
+    }
+
+    .deal {
+      background: #f7f7f7;
+      padding: 60px 40px;
+      text-align: center;
+    }
+    .deal h2 {
+      font-size: 26px;
+      margin-bottom: 20px;
+    }
+    .countdown {
+      display: flex;
+      justify-content: center;
+      gap: 25px;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+    .countdown div {
+      background: #fff;
+      border: 1px solid #ddd;
+      padding: 14px 20px;
+      border-radius: 4px;
+      font-size: 18px;
+      font-weight: 700;
+      min-width: 70px;
+    }
+    .countdown div span {
+      display: block;
+      font-size: 12px;
+      font-weight: 400;
+      color: #666;
+      margin-top: 4px;
+    }
+
+    @media (max-width: 900px) {
+      .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 0;
+      }
+
+      .hero-image {
+        max-width: 100%;
+        margin: 0;
+      }
+
+      .hero-text h1 { font-size: 32px; }
+      .hero-text { margin-bottom: 30px; }
+      .hero-text h4 { margin-top: 20px; }
+      .products h2 { margin-top: 20px; }
+      .hero-image img { margin-top: 1px; }
+    }
+    @media (max-width: 768px) {
+      nav { display: none; }
+      .hamburger { display: flex; }
+      .mobile-nav.show { display: flex; }
+      .hero-text h4 { margin-top: 20px; }
+      .products h2 { margin-top: 20px; }
+      .hero-image img { margin-top: 1px; }
+
+      .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 0;
+      }
+
+      .hero-image {
+        max-width: 100%;
+        margin: 0;
+      }
+    }
+
+
+
+        footer {
+      background: #fff;
+      color: #333;
+    }
+
+    .footer-top {
+      background: #f64a8a;
+      padding: 15px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .footer-top p {
+      margin: 0;
+      font-size: 0.95rem;
+    }
+
+    .social-icons a {
+      color: white;
+      margin-left: 12px;
+      font-size: 1.2rem;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .social-icons a:hover {
+      color: #ddd;
+    }
+
+    .footer-content {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      padding: 40px 20px;
+    }
+
+    .footer-column h6 {
+      text-transform: uppercase;
+      margin-bottom: 15px;
+      font-size: 0.95rem;
+      font-weight: bold;
+      border-bottom: 2px solid #f64a8a;
+      display: inline-block;
+      padding-bottom: 4px;
+    }
+
+    .footer-column p,
+    .footer-column a {
+      font-size: 0.9rem;
+      color: #333;
+      text-decoration: none;
+      display: block;
+      margin-bottom: 8px;
+      transition: 0.3s;
+    }
+
+    .footer-column a:hover {
+      color: pink;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding: 15px;
+      background: #333;
+      font-size: 0.85rem;
+      color: #fff;
+    }
+
+    @media (max-width: 992px) {
+      .footer-content {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .footer-content {
+        grid-template-columns: 1fr;
+      }
+      .footer-top {
+        flex-direction: column;
+        text-align: center;
+        gap: 10px;
+      }
+      .social-icons {
+        margin-top: 8px;
+      }
+    }
+
+
+
+
+    .cards {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      flex-grow: 1;
+    }
+
+    .card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 15px;
+      aspect-ratio: 3 / 1;
+      cursor: pointer;
+    }
+    .card img {
+      width: 40%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(70%);
+      transition: 0.3s ease;
+    }
+    .card:hover img {
+      filter: brightness(50%);
+      transform: scale(1.05);
+    }
+    .card-text {
+      position: absolute;
+      top: 50%;
+      left: 20%;
+      transform: translate(-50%, -50%);
+      color: white;
+      font-size: clamp(1rem, 4vw, 1.5rem);
+      font-weight: bold;
+      text-align: center;
+    }
+
+    .footer h2 {
+      color: white;
+      margin-bottom: 15px;
+    }
+    .footer-nav {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-bottom: 15px;
+    }
+    .footer-nav a {
+      color: #333;
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: color 0.3s;
+    }
+    .footer-nav a:hover {
+      color: #fff;
+    }
+    .footer-social {
+      margin-bottom: 15px;
+    }
+    .footer-social a {
+      margin: 0 10px;
+      color: #333;
+      font-size: 1.3rem;
+      transition: color 0.3s;
+    }
+    .footer-social a:hover {
+      color: pink;
+    }
+    .footer p {
+      font-size: 0.8rem;
+    }
+    .footer p a {
+      color: cyan;
+      text-decoration: none;
+    }
+
+
+
+    .faves-section {
+      background-color: #f64a8a;
+      color: white;
+      padding: 40px 20px;
+      text-align: center;
+      position: relative;
+    }
+
+    .faves-section h1 {
+      font-size: 2rem;
+      font-weight: bold;
+    }
+
+    .faves-section p {
+      margin: 10px 0 20px;
+      font-size: 1rem;
+      color: #e4f1fa;
+    }
+
+    .faves-section .btn {
+      display: inline-block;
+      background: #000;
+      color: white;
+      padding: 12px 20px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .faves-section .btn:hover {
+      background: #333;
+    }
+
+    .categories-wrapper {
+      position: relative;
+      margin-top: 30px;
+    }
+
+    .categoriess {
+      display: flex;
+      overflow-x: auto;
+      gap: 15px;
+      padding: 10px;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+    }
+
+    .categoriess::-webkit-scrollbar {
+      display: none;
+    }
+
+    .category-cardd {
+      background: white;
+      color: #333;
+      min-width: 200px;
+      border-radius: 15px;
+      padding: 20px;
+      text-align: center;
+      flex: 0 0 auto;
+      transition: transform 0.2s;
+      text-decoration: none;
+    }
+
+    .category-cardd h3 {
+      color: #111;
+      font-size: 1rem;
+    }
+
+    .category-cardd img {
+      width: 100px;
+      height: auto;
+      margin-top: 15px;
+      border-radius: 10px;
+    }
+
+    .category-cardd:hover {
+      transform: translateY(-5px);
+      cursor: pointer;
+    }
+
+    .scroll-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: white;
+      border: none;
+      font-size: 20px;
+      padding: 10px;
+      border-radius: 50%;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+      z-index: 10;
+    }
+
+    .scroll-btn.left { left: 5px; }
+    .scroll-btn.right { right: 5px; }
+
+    .help-section {
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 50px 20px;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .help-text {
+      max-width: 400px;
+    }
+
+    .help-text h2 {
+      font-size: 1.8rem;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    .help-text p {
+      font-size: 1rem;
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    .help-text .btn {
+      background: black;
+      color: white;
+      padding: 12px 20px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .help-image img {
+      max-width: 300px;
+      border-radius: 10px;
+    }
+
+    @media (max-width: 768px) {
+      .categoriess {
+        justify-content: center;
+      }
+      .scroll-btn {
+        display: none;
+      }
+      .help-section {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    <div>FREE SHIPPING ON ALL MOSCOW ORDERS OVER $50</div>
+    <div>
+      <a href="#">Rubles</a> |
+      <a href="#">English</a> |
+      <a href="#">My Account</a>
+    </div>
+  </div>
+
+  <header>
+    <div class="logo">
+      <img src="Bejeweled.png" alt="Bejeweled Logo" />
+      <span>Bejeweled</span>
+    <nav>
+      <ul>
+        <li><a href="home.html">Home</a></li>
+        <li><a href="Shop.html">Shop</a></li>
+        <li><a href="#categories">Categories</a></li>
+        <li><a href="Blog.html">Blog</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="header-icons">
+      <span>🔍</span>
+      <span>🛒</span>
+      <div class="hamburger" id="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+
+    <div class="mobile-nav" id="mobile-nav">
+      <a href="home.html">Home</a>
+      <a href="Shop.html">Shop</a>
+      <a href="#categories">Categories</a>
+      <a href="Blog.html">Blog</a>
+      <a href="#contact">Contact</a>
+
+  <div class="menu" id="menu">
+
+    <div class="cards">
+      <div class="card" onclick="toggleMenu()">
+        <img src="Clipped3.jpg" alt="Fashion jewelry">
+        <div class="card-text">jewelry</div>
+      </div>
+      <div class="card" onclick="toggleMenu()">
+        <img src="Clipped1.png" alt="bag">
+        <div class="card-text">bags</div>
+      </div>
+      <div class="card" onclick="toggleMenu()">
+        <img src="Clipped2.png" alt="purse">
+        <div class="card-text">purse</div>
+      </div>
+      <div class="card" onclick="toggleMenu()">
+        <img src="Clipped4.jpeg" alt="accessories">
+        <div class="card-text">accessories</div>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <h2>Bejeweled.com</h2>
+      <div class="footer-nav">
+        <a href="home.html">Home</a>
+        <a href="Shop.html">Shop</a>
+        <a href="#categories">Categories</a>
+        <a href="Blog.html">Blog</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="footer-social">
+        <a href="https://wa.me/+79524219402"><i class="fab fa-whatsapp"></i></a>
+        <a href="www.twitter.com"><i class="fab fa-twitter"></i></a>
+        <a href="https://www.instagram.com/be_j_e_w_e_l_e_d?igsh=MWJkdWRxaHdta2gweg=="><i class="fab fa-instagram"></i></a>
+      </div>
+      <p>Copyright ©2025 All rights reserved | This site is built with ❤️ by <a href="https://timi-xx.github.io/StudioBeam./">StudioBeam.</a></p>
+    </footer>
+  </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-text">
+      <h4>CHECKOUT OUR COLLECTION FOR 2025</h4>
+      <h1>Get up to 30% Off <br> New Arrivals</h1>
+      <a href="Shop.html" class="btn">SHOP NOW</a>
+    </div>
+    <div class="hero-image">
+      <img src="Bejhome.png" alt="Model">
+    </div>
+    </section>
+    
+    <section class="products" id="categories">
+      <h2>Explore By categories</h2>
+      <div class="product-grid">
+        <div class="product-card">
+          <img src="Bejhome6.jpeg" alt="Bag">
+          <h4></h4>
+          <p>Bags</p>
+        </div>
+        <div class="product-card">
+          <img src="Neck2.jpg" alt="Necklace">
+          <h4></h4>
+          <p>Necklaces</p>
+        </div>
+        <div class="product-card">
+          <img src="Brace1.jpg" alt="Bracelets">
+          <h4></h4>
+          <p>Bracelets</p>
+        </div>
+        <div class="product-card">
+          <img src="Ear1.jpg" alt="Earrings">
+          <h4></h4>
+          <p>Earrings</p>
+        </div>
+        <div class="product-card">
+          <img src="Acc1.jpeg" alt="Phone cases">
+          <h4></h4>
+          <p>Phone Cases</p>
+        </div>
+      </div>
+    </section>
+
+  <section class="faves-section">
+    <h1>New Arrivals</h1>
+    <p>Be the first to own some of our most equisite products or collection.</p>
+    <a href="Shop.html" class="btn">View more</a>
+  
+    <div class="categories-wrapper">
+      <button class="scroll-btn left">&#10094;</button>
+  
+      <div class="categoriess" id="categoriess">
+        <a href="#business" class="category-cardd">
+          <h3>Heart-shaped transparent Bag &rsaquo;</h3>
+          <img src="New2.jpg" alt="Business">
+        </a>
+        <a href="#tech" class="category-cardd">
+          <h3>Very red Bag &rsaquo;</h3>
+          <img src="New4.jpeg" alt="Tech">
+        </a>
+        <a href="#business" class="category-cardd">
+          <h3>Heart-shaped transparent Bag &rsaquo;</h3>
+          <img src="New2.jpg" alt="Business">
+        </a>
+        <a href="#tech" class="category-cardd">
+          <h3>Very red Bag &rsaquo;</h3>
+          <img src="New4.jpeg" alt="Tech">
+        </a>
+        
+        <a href="#home" class="category-cardd">
+          <h3>Weird-looking Bag thingy &rsaquo;</h3>
+          <img src="New1.jpg" alt="Home">
+        </a>
+        <a href="#fashion" class="category-cardd">
+          <h3>Square & Pentagon Bag &rsaquo;</h3>
+          <img src="New3.jpg" alt="Fashion">
+        </a>
+        <a href="#business" class="category-cardd">
+          <h3>Heart-shaped transparent Bag &rsaquo;</h3>
+          <img src="New2.jpg" alt="Business">
+        </a>
+        <a href="#tech" class="category-cardd">
+          <h3>Very red Bag &rsaquo;</h3>
+          <img src="New4.jpeg" alt="Tech">
+        </a>
+      </div>
+  
+      <button class="scroll-btn right">&#10095;</button>
+    </div>
+  </section>
+  
+  <section class="help-section">
+    <div class="help-text">
+      <h2>All your faves are here</h2>
+      <p>Elevate your style with Bejeweled</p>
+      <a href="Shop.html" class="btn">View Store</a>
+    </div>
+    <div class="help-image">
+      <img src="Faves.jpeg"
+        alt="store">
+    </div>
+  </section>
+  
+  <script>
+    const categories = document.getElementById("categoriess");
+    const leftBtn = document.querySelector(".scroll-btn.left");
+    const rightBtn = document.querySelector(".scroll-btn.right");
+
+    leftBtn.addEventListener("click", () => {
+      categories.scrollBy({ left: -220, behavior: "smooth" });
+    });
+
+    rightBtn.addEventListener("click", () => {
+      categories.scrollBy({ left: 220, behavior: "smooth" });
+    });
+  </script>
+    
+    <section class="deal">
+      <h2>Deal Of The Week</h2>
+      <img src="Bejhome7.jpeg" alt="Deal Product" style="max-width:200px; margin:20px auto; display:block;">
+      <div class="countdown" id="countdown">
+        <div id="days">0<span>Days</span></div>
+        <div id="hours">0<span>Hours</span></div>
+        <div id="minutes">0<span>Min</span></div>
+        <div id="seconds">0<span>Sec</span></div>
+      </div>
+    </section>
+
+  <script>
+    const hamburger = document.getElementById("hamburger");
+    const mobileNav = document.getElementById("mobile-nav");
+    hamburger.addEventListener("click", () => {
+      mobileNav.classList.toggle("show");
+    });
+
+    const targetDate = new Date();
+    targetDate.setDate(targetDate.getDate() + 7);
+
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const distance = targetDate - now;
+
+      if (distance < 0) {
+        document.getElementById("countdown").innerHTML = "EXPIRED";
+        return;
+      }
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      document.getElementById("days").innerHTML = days + "<span>Days</span>";
+      document.getElementById("hours").innerHTML = hours + "<span>Hours</span>";
+      document.getElementById("minutes").innerHTML = minutes + "<span>Min</span>";
+      document.getElementById("seconds").innerHTML = seconds + "<span>Sec</span>";
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  </script>
+    <footer>
+      <div class="footer-top">
+        <p>Get connected with us on social networks:</p>
+        <div class="social-icons">
+          <a href="https://wa.me/+79524219402"><i class="fab fa-whatsapp"></i></a>
+          <a href="www.twitter.com"><i class="fab fa-twitter"></i></a>
+          <a href="https://www.instagram.com/be_j_e_w_e_l_e_d?igsh=MWJkdWRxaHdta2gweg=="><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-content">
+        <div class="footer-column">
+          <h6>Bejeweled</h6>
+          <p>Мы добавляем "стиль" в "lifestyle". Добро пожаловать в обитель стиля и роскоши.</p>
+        </div>
+        <div class="footer-column">
+          <h6>Products</h6>
+          <a href="Shop.html">Beaded Bags</a>
+          <a href="Shop.html">Bead Purse & Clutch</a>
+          <a href="Shop.html">Jewelery</a>
+          <a href="Shop.html">Accessories</a>
+        </div>
+        <div class="footer-column">
+          <h6>Useful links</h6>
+          <a href="#">Your Account</a>
+          <a href="#">Request Custom Order</a>
+          <a href="#">Shipping Rates</a>
+          <a href="#">Help</a>
+        </div>
+        <div class="footer-column" id="contact">
+          <h6>Contact</h6>
+          <p><i class="fas fa-home"></i> Moscow, H4 10012, RU</p>
+          <p><i class="fas fa-envelope"></i> info@bejeweled.com</p>
+          <p><i class="fas fa-phone"></i> +7 952 421 94-02</p>
+          <p><i class="fas fa-print"></i> +7 991 931 34-08</p>
+          <p><i class="fab fa-google"></i> Bejeweled.com</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        © 2025 Copyright: <a href="home.html" style="color:white; text-decoration:none;">Bejeweled.com</a>
+      </div>
+    </footer>
+
+</body>
+
+</html>

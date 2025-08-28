@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign-up | Login</title>
+  <link rel="icon" href="Bejeweled.png">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Roboto', sans-serif;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: #fff;
+      color: black;
+    }
+
+    .container {
+      text-align: center;
+      width: 350px;
+    }
+
+    .logo img {
+      width: 70px;
+      height: 70px;
+      margin-bottom: 20px;
+    }
+
+    .form-box {
+      display: none;
+    }
+    .form-box.active {
+      display: block;
+    }
+
+    .input-box {
+      position: relative;
+      margin: 15px 0;
+    }
+
+    .input-box input {
+      width: 100%;
+      padding: 12px 40px 12px 40px;
+      border: 1px solid #000;
+      border-radius: 5px;
+      background: transparent;
+      color: #000;
+      font-size: 14px;
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+
+    .input-box input:focus {
+      border-color: #fff;
+      outline: none;
+      box-shadow: 0 0 5px #f64a8a;
+    }
+
+    .input-box input::placeholder {
+      color: #333;
+      opacity: 0.8;
+    }
+
+    .input-box i {
+      position: absolute;
+      top: 50%;
+      left: 12px;
+      transform: translateY(-50%);
+      color: #000;
+      font-size: 16px;
+    }
+
+    button {
+      width: 100%;
+      background: #f64a8a;
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: bold;
+      padding: 12px;
+      border: none;
+      border-radius: 5px;
+      margin-top: 20px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: pink;
+    }
+
+    .toggle-link {
+      display: block;
+      margin-top: 15px;
+      color: #fff;
+      font-size: 13px;
+      text-decoration: none;
+      opacity: 0.9;
+      cursor: pointer;
+    }
+
+    .toggle-link:hover {
+      text-decoration: underline;
+    }
+
+    .error {
+      color: red;
+      font-size: 13px;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="logo">
+      <img src="Bejeweled.png" alt="Logo">
+    </div>
+
+    <div id="signup" class="form-box active">
+      <h2>Create Account</h2>
+      <div class="input-box">
+        <i class="fa fa-user"></i>
+        <input type="text" id="signup-username" placeholder="USERNAME" required>
+      </div>
+      <div class="input-box">
+        <i class="fa fa-lock"></i>
+        <input type="password" id="signup-password" placeholder="PASSWORD" required>
+      </div>
+      <div class="input-box">
+        <i class="fa fa-lock"></i>
+        <input type="password" id="signup-confirm" placeholder="CONFIRM PASSWORD" required>
+      </div>
+      <button onclick="signup()">SIGN UP</button>
+      <div class="error" id="signup-error"></div>
+      <span class="toggle-link" onclick="toggleForms()">Already have an account? Login</span>
+    </div>
+
+    <div id="login" class="form-box">
+      <h2>Login</h2>
+      <div class="input-box">
+        <i class="fa fa-user"></i>
+        <input type="text" id="login-username" placeholder="USERNAME" required>
+      </div>
+      <div class="input-box">
+        <i class="fa fa-lock"></i>
+        <input type="password" id="login-password" placeholder="PASSWORD" required>
+      </div>
+      <button onclick="login()">LOGIN</button>
+      <div class="error" id="login-error"></div>
+      <span class="toggle-link" onclick="toggleForms()">Don't have an account? Sign Up</span>
+    </div>
+  </div>
+
+  <script>
+    function toggleForms() {
+      document.getElementById("signup").classList.toggle("active");
+      document.getElementById("login").classList.toggle("active");
+      document.getElementById("signup-error").textContent = "";
+      document.getElementById("login-error").textContent = "";
+    }
+
+    function signup() {
+      const username = document.getElementById("signup-username").value.trim();
+      const password = document.getElementById("signup-password").value;
+      const confirm = document.getElementById("signup-confirm").value;
+      const error = document.getElementById("signup-error");
+
+      if (password !== confirm) {
+        error.textContent = "Passwords do not match!";
+        return;
+      }
+
+      if (username && password) {
+        localStorage.setItem("savedUsername", username);
+        localStorage.setItem("savedPassword", password);
+        error.style.color = "lightgreen";
+        error.textContent = "Signup successful! You can now login.";
+        setTimeout(toggleForms, 1500);
+      } else {
+        error.style.color = "#ffcccc";
+        error.textContent = "Please fill all fields.";
+      }
+    }
+
+    function login() {
+      const username = document.getElementById("login-username").value.trim();
+      const password = document.getElementById("login-password").value;
+      const error = document.getElementById("login-error");
+
+      const savedUsername = localStorage.getItem("savedUsername");
+      const savedPassword = localStorage.getItem("savedPassword");
+
+      if (username === savedUsername && password === savedPassword) {
+        error.style.color = "lightgreen";
+        error.textContent = "Login successful! 🎉";
+        setTimeout(()=> {
+          window.location.href = "Profile.html";
+        },1000);
+      } else {
+        error.style.color = "#ffcccc";
+        error.textContent = "Invalid username or password.";
+      }
+    }
+  </script>
+</body>
+</html>
